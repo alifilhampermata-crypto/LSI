@@ -394,10 +394,12 @@ module cnn_core_top #(
                     ci            <= 9'd0;
                     pipe_valid    <= 1'b0;
                     pipe_valid_d2 <= 1'b0;
+                    is_pad_d1     <= 1'b0;
                     state         <= S_FC_RUN;
                 end
 
                 S_FC_RUN: begin
+                    is_pad_d1     <= 1'b0;
                     in_buf_sel_d1 <= in_buf_sel;
                     layer_id_d1   <= layer_id;
                     pipe_valid    <= 1'b1;
